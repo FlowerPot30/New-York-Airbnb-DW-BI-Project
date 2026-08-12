@@ -5,8 +5,7 @@ services:
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: Letmecook_06
-      MYSQL_DATABASE: 
-        airbnb_db
+      MYSQL_DATABASE: airbnb_db
     ports: 
       - "3306:3306"
     volumes: 
