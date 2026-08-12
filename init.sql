@@ -36,7 +36,8 @@ CREATE TABLE dim_location (
     location_key INT AUTO_INCREMENT PRIMARY KEY,
     neighbourhood VARCHAR(255) NOT NULL,
     latitude DECIMAL(10, 6),
-    longitude DECIMAL(10, 6)
+    longitude DECIMAL(10, 6),
+    geometry GEOMETRY
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 1.3 dim_host
