@@ -10,7 +10,6 @@ DROP TABLE IF EXISTS fact_bookings;
 DROP TABLE IF EXISTS dim_listing;
 DROP TABLE IF EXISTS dim_weather;
 DROP TABLE IF EXISTS dim_host;
-DROP TABLE IF EXISTS dim_location;
 DROP TABLE IF EXISTS dim_date;
 
 -- =================================================================
@@ -31,15 +30,7 @@ CREATE TABLE dim_date (
     is_weekend TINYINT(1) NOT NULL             -- 1=Weekend, 0=Weekday
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 1.2 dim_location
-CREATE TABLE dim_location (
-    location_key INT AUTO_INCREMENT PRIMARY KEY,
-    neighbourhood VARCHAR(255) NOT NULL,
-    latitude DECIMAL(10, 6),
-    longitude DECIMAL(10, 6)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- 1.3 dim_host
+-- 1.2 dim_host
 CREATE TABLE dim_host (
     host_key INT AUTO_INCREMENT PRIMARY KEY,
     host_id BIGINT NOT NULL,
@@ -49,7 +40,7 @@ CREATE TABLE dim_host (
     host_listings_count INT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 1.4 dim_weather
+-- 1.3 dim_weather
 CREATE TABLE dim_weather (
     date_key INT PRIMARY KEY,
     date DATE NOT NULL,
@@ -65,7 +56,7 @@ CREATE TABLE dim_weather (
     CONSTRAINT fk_weather_date FOREIGN KEY (date_key) REFERENCES dim_date(date_key) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- 1.5 dim_listing
+-- 1.4 dim_listing
 CREATE TABLE dim_listing (
     listing_key INT AUTO_INCREMENT PRIMARY KEY,
     listing_id BIGINT NOT NULL,
@@ -77,7 +68,6 @@ CREATE TABLE dim_listing (
     accommodates INT,
     review_scores_rating DECIMAL(5, 2),
     CONSTRAINT fk_listing_host FOREIGN KEY (host_key) REFERENCES dim_host(host_key) ON DELETE SET NULL ON UPDATE CASCADE,
-    CONSTRAINT fk_listing_location FOREIGN KEY (location_key) REFERENCES dim_location(location_key) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 
@@ -99,7 +89,6 @@ CREATE TABLE fact_bookings (
     CONSTRAINT fk_bookings_date FOREIGN KEY (date_key) REFERENCES dim_date(date_key) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_bookings_listing FOREIGN KEY (listing_key) REFERENCES dim_listing(listing_key) ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT fk_bookings_host FOREIGN KEY (host_key) REFERENCES dim_host(host_key) ON DELETE SET NULL ON UPDATE CASCADE,
-    CONSTRAINT fk_bookings_location FOREIGN KEY (location_key) REFERENCES dim_location(location_key) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 2.2 fact_reviews
