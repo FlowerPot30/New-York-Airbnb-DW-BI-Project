@@ -1,4 +1,2 @@
 .ipynb_checkpoints/
 .cache.sqlite
-.daily_weather_data.csv
-.dim_location.geojson
