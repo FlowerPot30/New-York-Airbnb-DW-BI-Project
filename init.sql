@@ -33,7 +33,6 @@ CREATE TABLE dim_date (
 -- 1.2 dim_weather
 CREATE TABLE dim_weather (
     weather_date_key INT PRIMARY KEY,
-    date DATE,
     weather_code FLOAT,
     temperature_2m_max FLOAT,
     temperature_2m_min FLOAT,
