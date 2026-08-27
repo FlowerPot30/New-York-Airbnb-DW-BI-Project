@@ -9,7 +9,6 @@ DROP TABLE IF EXISTS fact_reviews;
 DROP TABLE IF EXISTS fact_bookings;
 DROP TABLE IF EXISTS dim_listing;
 DROP TABLE IF EXISTS dim_host;
-DROP TABLE IF EXISTS dim_location;
 DROP TABLE IF EXISTS dim_weather;
 DROP TABLE IF EXISTS dim_date;
 
@@ -45,14 +44,6 @@ CREATE TABLE dim_weather (
     is_rainy_day VARCHAR(10),
     is_extreme_temp VARCHAR(10),
     CONSTRAINT fk_weather_date FOREIGN KEY (date_key) REFERENCES dim_date(date_key) ON DELETE CASCADE ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
--- 1.3 dim_location
-CREATE TABLE dim_location (
-    location_key INT AUTO_INCREMENT PRIMARY KEY,
-    neighbourhood VARCHAR(255),
-    latitude FLOAT,
-    longitude FLOAT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 1.4 dim_host
