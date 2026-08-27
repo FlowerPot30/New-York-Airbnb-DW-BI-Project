@@ -101,6 +101,7 @@ CREATE TABLE fact_reviews (
     review_id INT PRIMARY KEY,
     date_key INT,
     listing_key INT,
+    location_key INT,
     reviewer_id BIGINT,
     comments TEXT,
     review_count INT,
