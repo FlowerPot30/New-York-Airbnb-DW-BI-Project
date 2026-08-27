@@ -32,7 +32,7 @@ CREATE TABLE dim_date (
 
 -- 1.2 dim_weather
 CREATE TABLE dim_weather (
-    date_key INT PRIMARY KEY,
+    weather_date_key INT PRIMARY KEY,
     date DATE,
     weather_code FLOAT,
     temperature_2m_max FLOAT,
@@ -93,13 +93,15 @@ CREATE TABLE fact_reviews (
     date_key INT,
     listing_key INT,
     location_key INT,
+    weather_date_key INT,
     reviewer_id BIGINT,
     comments TEXT,
     review_count INT,
     sentiment_category VARCHAR(50),
     sentiment_score FLOAT,
     CONSTRAINT fk_reviews_date FOREIGN KEY (date_key) REFERENCES dim_date(date_key) ON DELETE CASCADE ON UPDATE CASCADE,
-    CONSTRAINT fk_reviews_listing FOREIGN KEY (listing_key) REFERENCES dim_listing(listing_key) ON DELETE SET NULL ON UPDATE CASCADE
+    CONSTRAINT fk_reviews_listing FOREIGN KEY (listing_key) REFERENCES dim_listing(listing_key) ON DELETE SET NULL ON UPDATE CASCADE,
+    CONSTRAINT fk_reviews_weather FOREIGN KEY (weather_date_key) REFERENCES dim_weather(weather_date_key) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- เปิดการตรวจสอบ Foreign Key กลับมา
