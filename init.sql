@@ -90,7 +90,7 @@ CREATE TABLE fact_bookings (
 
 -- 2.2 fact_reviews
 CREATE TABLE fact_reviews (
-    review_id INT PRIMARY KEY,
+    review_id BIGINT PRIMARY KEY, 
     date_key INT,
     listing_key INT,
     location_key INT,
@@ -104,6 +104,7 @@ CREATE TABLE fact_reviews (
     CONSTRAINT fk_reviews_listing FOREIGN KEY (listing_key) REFERENCES dim_listing(listing_key) ON DELETE SET NULL ON UPDATE CASCADE,
     CONSTRAINT fk_reviews_weather FOREIGN KEY (weather_date_key) REFERENCES dim_weather(weather_date_key) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 
 -- เปิดการตรวจสอบ Foreign Key กลับมา
 SET FOREIGN_KEY_CHECKS = 1;
