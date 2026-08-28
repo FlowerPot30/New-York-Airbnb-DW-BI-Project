@@ -42,7 +42,8 @@ CREATE TABLE dim_weather (
     wind_speed_10m_max FLOAT,
     is_rainy_day VARCHAR(10),
     is_extreme_temp VARCHAR(10),
-    CONSTRAINT fk_weather_date FOREIGN KEY (date_key) REFERENCES dim_date(date_key) ON DELETE CASCADE ON UPDATE CASCADE
+    -- แก้ไข: เปลี่ยนจาก (date_key) เป็น (weather_date_key) เพื่อให้ตรงกับคอลัมน์ที่มีในตาราง
+    CONSTRAINT fk_weather_date FOREIGN KEY (weather_date_key) REFERENCES dim_date(date_key) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 1.4 dim_host
@@ -83,7 +84,8 @@ CREATE TABLE fact_bookings (
     maximum_nights INT,
     CONSTRAINT fk_bookings_date FOREIGN KEY (date_key) REFERENCES dim_date(date_key) ON DELETE CASCADE ON UPDATE CASCADE,
     CONSTRAINT fk_bookings_listing FOREIGN KEY (listing_key) REFERENCES dim_listing(listing_key) ON DELETE SET NULL ON UPDATE CASCADE,
-    CONSTRAINT fk_bookings_host FOREIGN KEY (host_key) REFERENCES dim_host(host_key) ON DELETE SET NULL ON UPDATE CASCADE,
+    -- แก้ไข: ลบ comma (,) ตัวสุดท้ายทิ้ง
+    CONSTRAINT fk_bookings_host FOREIGN KEY (host_key) REFERENCES dim_host(host_key) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 2.2 fact_reviews
